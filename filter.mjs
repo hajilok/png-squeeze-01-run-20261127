@@ -484,8 +484,8 @@ function runMacroBandRefine(pre, seedF, height, rowLen, scales, bpp, heur, doSel
     }
   }
 
-  // Selective single-row refinement on mixed 1-bpp images (e.g. i004 grey photo+UI).
-  if (doSelectiveRows && bpp === 1 && heur !== null) {
+  // Selective single-row refinement on mixed images (all bpp; was 1-bpp only).
+  if (doSelectiveRows && heur !== null) {
     let isUniform = true;
     for (let y = 1; y < height; y++) if (bestF[y] !== bestF[0]) { isUniform = false; break; }
     if (!isUniform) {
@@ -544,7 +544,7 @@ export function refineFiltersForForm(screened, width, height) {
   const isHugePhoto = screened.bestZ > 280000;
   const cleanScales = isHugePhoto ? [64, 32] : screened.bestZ > 150000 ? [64, 32, 16] : [64, 32, 16, 8];
   const skipFineIfFlat = (form.colourType === 3 && bestFixedT === 0);
-  const cleanBandRes = runMacroBandRefine(pre, fixedF, height, rowLen, cleanScales, bpp, heur, false, skipFineIfFlat, !isHugePhoto);
+  const cleanBandRes = runMacroBandRefine(pre, fixedF, height, rowLen, cleanScales, bpp, heur, true, skipFineIfFlat, !isHugePhoto);
 
   // Track 2: Adaptive seed (fast level-6 selection; real block-split ranking at the end!).
   let bestAdaptZ = screened.bestAdaptZ;

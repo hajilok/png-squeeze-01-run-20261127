@@ -38,25 +38,25 @@ function squeezeImage(rgba, width, height) {
     maxBlocks = 22;
     maxChain = 320;
     denseLimit = 16;
-    exactLastPass = false;
+    exactLastPass = true;
   } else if (est <= 130000) {
-    iterations = bpp >= 3 ? 14 : 16;
+    iterations = bpp >= 3 ? 28 : 32;
     maxBlocks = 22;
-    maxChain = bpp >= 3 ? 256 : 320;
+    maxChain = bpp >= 3 ? 512 : 640;
     denseLimit = 14;
-    exactLastPass = false;
+    exactLastPass = true;
   } else if (est <= 260000) {
-    iterations = 12;
+    iterations = 24;
     maxBlocks = 20;
-    maxChain = 192;
+    maxChain = 384;
     denseLimit = 12;
-    exactLastPass = false;
+    exactLastPass = true;
   } else {
-    iterations = 8;
+    iterations = 16;
     maxBlocks = 16;
-    maxChain = 96;
+    maxChain = 192;
     denseLimit = 8;
-    exactLastPass = false;
+    exactLastPass = true;
   }
 
   const rowLen = width * top.form.bpp + 1;
