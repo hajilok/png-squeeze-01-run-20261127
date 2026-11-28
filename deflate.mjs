@@ -1555,7 +1555,7 @@ function runDpPass(
 function optimalParseBlockWasm(
   eng, pWork, pData, pSame1, pSameP, pSameRow, pBlockScratch,
   data, same1, sameP, sameRow,
-  blockStart, blockEnd, bpp, rowLen, iterations, maxChain, denseLimit = 16, exactLastPass = false,
+  blockStart, blockEnd, bpp, rowLen, iterations, maxChain, denseLimit = 16, exactLastPass = false, denseDP = false,
 ) {
   const B = blockEnd - blockStart;
   if (B === 0) {
@@ -1679,7 +1679,7 @@ function optimalParseBlockWasm(
       B, blockStart, bpp, hasSameP,
       denseLimit,
       (exactLastPass && iter === iterations - 1) ? 1 : 0,
-      iter < iterations - 6 ? 1 : 0,
+      denseDP ? 0 : (iter < iterations - 6 ? 1 : 0),
       pData, pSame1, pSameP, pWork,
       pMOff, pMLen, pMDist, pMDistSym,
       pJumpDist, pJumpRem,
@@ -2272,6 +2272,7 @@ export function optimalDeflateZlib(
     denseLimit = 16,
     exactLastPass = false,
     filter0Palette = null,
+    denseDP = false,
   } = {},
 ) {
   const n = raw.length;
@@ -2326,7 +2327,7 @@ export function optimalDeflateZlib(
     const blk = optimalParseBlockWasm(
       eng, pWork, pData, pSame1, pSameP, pSameRow, pBlockScratch,
       raw, same1, sameP, sameRow,
-      byteSplits[b], byteSplits[b + 1], bpp, rowLen, iterations, blkChain, denseLimit, exactLastPass,
+      byteSplits[b], byteSplits[b + 1], bpp, rowLen, iterations, blkChain, denseLimit, exactLastPass, denseDP,
     );
     parsedBlocks.push(blk);
     totalToks += blk.length;

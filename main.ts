@@ -27,36 +27,45 @@ function squeezeImage(rgba, width, height) {
   let maxChain;
   let denseLimit;
   let exactLastPass;
+  let denseDP;
+  // Round 4: dense DP (all iterations exact-length) + halved iterations on
+  // est <= 130k (dense DP converges in fewer passes), long chains only where
+  // est <= 70k (they help small rich/alpha, hurt large grey/rich).
   if (est <= 25000 && bpp === 1) {
-    iterations = 48;
+    iterations = 24;
     maxBlocks = 22;
-    maxChain = 768;
+    maxChain = 2048;
     denseLimit = 24;
     exactLastPass = true;
+    denseDP = true;
   } else if (est <= 40000) {
-    iterations = 36;
+    iterations = 20;
     maxBlocks = 22;
-    maxChain = 640;
+    maxChain = 2048;
     denseLimit = 20;
     exactLastPass = true;
+    denseDP = true;
   } else if (est <= 130000) {
-    iterations = bpp >= 3 ? 40 : 48;
+    iterations = bpp === 1 ? 48 : 20;
     maxBlocks = 22;
-    maxChain = bpp === 4 ? 1024 : 768;
+    maxChain = est <= 70000 ? 2048 : (bpp === 4 ? 1024 : 768);
     denseLimit = 20;
     exactLastPass = true;
+    denseDP = true;
   } else if (est <= 260000) {
     iterations = 32;
     maxBlocks = 20;
     maxChain = bpp === 4 ? 1024 : 512;
     denseLimit = 16;
     exactLastPass = true;
+    denseDP = false;
   } else {
     iterations = 16;
     maxBlocks = 16;
     maxChain = 192;
     denseLimit = 8;
     exactLastPass = true;
+    denseDP = false;
   }
 
   const rowLen = width * top.form.bpp + 1;
@@ -73,6 +82,7 @@ function squeezeImage(rgba, width, height) {
     denseLimit,
     exactLastPass,
     filter0Palette: f0Pal,
+    denseDP,
   });
 
   const bestIdat = f0Pal !== null ? res.idat : res;
