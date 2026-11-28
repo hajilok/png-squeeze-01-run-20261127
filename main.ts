@@ -28,28 +28,28 @@ function squeezeImage(rgba, width, height) {
   let denseLimit;
   let exactLastPass;
   if (est <= 25000 && bpp === 1) {
-    iterations = 24;
+    iterations = 48;
     maxBlocks = 22;
-    maxChain = 384;
-    denseLimit = 20;
+    maxChain = 768;
+    denseLimit = 24;
     exactLastPass = true;
   } else if (est <= 40000) {
-    iterations = 18;
+    iterations = 36;
     maxBlocks = 22;
-    maxChain = 320;
-    denseLimit = 16;
+    maxChain = 640;
+    denseLimit = 20;
     exactLastPass = true;
   } else if (est <= 130000) {
-    iterations = bpp >= 3 ? 28 : 32;
+    iterations = bpp >= 3 ? 40 : 48;
     maxBlocks = 22;
-    maxChain = bpp >= 3 ? 512 : 640;
-    denseLimit = 14;
+    maxChain = bpp === 4 ? 1024 : 768;
+    denseLimit = 20;
     exactLastPass = true;
   } else if (est <= 260000) {
-    iterations = 24;
+    iterations = 32;
     maxBlocks = 20;
-    maxChain = 384;
-    denseLimit = 12;
+    maxChain = bpp === 4 ? 1024 : 512;
+    denseLimit = 16;
     exactLastPass = true;
   } else {
     iterations = 16;
